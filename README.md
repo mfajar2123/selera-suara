@@ -37,7 +37,7 @@ Telegram bot yang baca selera musik lo dan kasih rekomendasi playlist personal.
 ### Install
 
 ```bash
-cd music-vibes
+cd selera-suara
 npm install
 cp .env.example .env
 # Isi credentials di .env
@@ -71,7 +71,7 @@ Setelah onboarding, ketik mood aja: "Lagi galau", "Butuh semangat", "Suntuk di k
 ## Project Structure
 
 ```
-music-vibes/
+selera-suara/
 ├── index.js          # Entry point + Express server
 ├── bot.js            # Telegram bot logic
 ├── gemini.js         # AI integration + system prompt
