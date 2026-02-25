@@ -1,56 +1,46 @@
-# 🎶 The Sound Curator
+# Selera Suara
 
-> Personal Music DNA Telegram Bot — powered by Gemini AI
-
-A Telegram chatbot that acts as a legendary record store owner. It decodes your **Music DNA** through situational storytelling and curates personalized playlists with **Era Bridging** and **Anti-Genre** logic.
+Telegram bot yang baca selera musik lo dan kasih rekomendasi playlist personal.
 
 ---
 
-## ✨ Features
+## Flow
 
-| Feature | Description |
-|---|---|
-| **Music DNA Profiling** | 2-step onboarding to decode your unique music personality |
-| **Vibe-Now Playlists** | Send your mood anytime → get 5-10 curated songs |
-| **Era Bridging** | Links 90s/classic legends with modern indie gems |
-| **Anti-Genre Analysis** | Analyzes songs by sound textures, not genre labels |
-| **YouTube Links** | Every recommendation comes with a YouTube search link |
-| **Contextual Memory** | Remembers your conversation history for better recommendations |
-
-## 🛠️ Tech Stack
-
-- **Runtime**: Node.js + Express.js
-- **Telegram**: Telegraf.js
-- **AI Engine**: Google Generative AI (Gemini 1.5 Flash)
-- **Database**: MongoDB (Mongoose)
+1. User ketik `/start`
+2. Bot tanya 1 pertanyaan situasi musik (pilihan A/B)
+3. User pilih preferensi: Indonesia / Barat / Asia / Campur
+4. User kasih 1 "immortal song" — lagu yang gak bisa hidup tanpanya
+5. Bot analisis dan kasih title selera unik (misal: "Si Penikmat Senja")
+6. User chat mood kapan aja → bot kasih 4 lagu + cover album + link YouTube
+7. Pilihan lanjutan: Tambahin Lagi / Mood Baru / Kurang Pas / Reset Profil
 
 ---
 
-## 🚀 Setup
+## Tech Stack
+
+- Node.js + Express
+- Telegraf.js (Telegram Bot API)
+- MongoDB (Mongoose)
+- iTunes Search API (cover album)
+
+---
+
+## Setup
 
 ### Prerequisites
 
 - Node.js v18+
-- MongoDB (local or cloud — e.g. [MongoDB Atlas](https://www.mongodb.com/atlas))
-- A Telegram Bot Token (via [@BotFather](https://t.me/BotFather))
-- A Google Gemini API Key (via [Google AI Studio](https://aistudio.google.com/apikey))
+- MongoDB (lokal atau [MongoDB Atlas](https://www.mongodb.com/atlas))
+- Telegram Bot Token (via [@BotFather](https://t.me/BotFather))
+- Google Gemini API Key (via [Google AI Studio](https://aistudio.google.com/apikey))
 
-### Installation
+### Install
 
 ```bash
-# 1. Clone or navigate to the project
 cd music-vibes
-
-# 2. Install dependencies
 npm install
-
-# 3. Create your environment file
 cp .env.example .env
-
-# 4. Fill in your credentials in .env
-#    TELEGRAM_TOKEN=your_bot_token
-#    GEMINI_API_KEY=your_gemini_key
-#    MONGO_URI=your_mongodb_uri
+# Isi credentials di .env
 ```
 
 ### Run
@@ -59,55 +49,51 @@ cp .env.example .env
 # Production
 npm start
 
-# Development (auto-restart on file changes)
+# Development
 npm run dev
 ```
 
 ---
 
-## 🤖 Bot Commands
+## Commands
 
-| Command | Description |
+| Command | Fungsi |
 |---|---|
-| `/start` | Start onboarding & decode your Music DNA |
-| `/dna` | View your current Music DNA profile |
-| `/reset` | Reset your profile & re-do onboarding |
-| `/help` | Show available commands |
+| `/start` | Mulai onboarding |
+| `/dna` | Lihat profil selera musik |
+| `/reset` | Reset profil |
+| `/help` | Daftar perintah |
 
-After onboarding, just type your mood:
-- *"Lagi galau"*
-- *"Butuh semangat"*
-- *"Lagi di jalan"*
-- *"Mau fokus kerja"*
-
-The bot will curate a personalized playlist based on your mood + Music DNA! 🎧
+Setelah onboarding, ketik mood aja: "Lagi galau", "Butuh semangat", "Suntuk di kosan"
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 music-vibes/
-├── index.js        # Express server entry point
-├── database.js     # MongoDB connection & User schema
-├── gemini.js       # Gemini AI integration & system prompt
-├── bot.js          # Telegraf bot logic & commands
-├── .env.example    # Environment variables template
-├── package.json
-└── README.md
+├── index.js          # Entry point + Express server
+├── bot.js            # Telegram bot logic
+├── gemini.js         # AI integration + system prompt
+├── itunes.js         # iTunes Search API (cover album)
+├── database.js       # MongoDB connection + schema
+├── Dockerfile        # Docker build config
+├── .env.example      # Template environment variables
+└── package.json
 ```
 
 ---
 
-## ⚠️ Error Handling
+## Error Handling
 
-- **Gemini API limit**: Bot responds with a friendly retry message
-- **MongoDB connection failure**: Server exits gracefully with error log
-- **Telegram message too long**: Auto-splits messages at 4096 char limit
-- **Safety filter triggers**: Bot politely asks user to try something else
+- API limit: bot kasih pesan persona minta tunggu
+- Koneksi gagal: retry otomatis sampai 3x
+- Pesan terlalu panjang: auto-split di 4096 char
+- Input non-teks (stiker/foto): bot kasih pengingat santai
+- Cover gak ketemu di iTunes: fallback teks + link YouTube
 
 ---
 
-## 📝 License
+## License
 
 ISC

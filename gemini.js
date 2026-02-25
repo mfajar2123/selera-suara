@@ -1,7 +1,7 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 
 // ─── System Instruction ────────────────────────────────────────
-const SYSTEM_INSTRUCTION = `Kamu adalah "The Sound Curator", pemilik toko rekaman legendaris dengan telinga emas.
+const SYSTEM_INSTRUCTION = `Kamu adalah "Selera Suara", pemilik toko rekaman legendaris dengan telinga emas.
 
 GAYA BICARA:
 - Bahasa tongkrongan anak musik: santai, asik, sedikit puitis

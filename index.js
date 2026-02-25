@@ -11,8 +11,8 @@ const PORT = process.env.PORT || 3000;
 app.get('/', (req, res) => {
     res.json({
         status: 'running',
-        name: 'The Sound Curator',
-        description: 'Personal Music DNA Telegram Bot',
+        name: 'Selera Suara',
+        description: 'Personal Music Telegram Bot',
         uptime: process.uptime(),
     });
 });
@@ -25,35 +25,35 @@ async function main() {
     // 2. Launch Telegram bot (long polling)
     bot
         .launch()
-        .then(() => console.log('🤖 Telegram bot launched successfully'))
+        .then(() => console.log('Telegram bot launched'))
         .catch((err) => {
-            console.error('❌ Failed to launch Telegram bot:', err.message);
+            console.error('Failed to launch Telegram bot:', err.message);
             process.exit(1);
         });
 
     // 3. Start Express server
     app.listen(PORT, () => {
-        console.log(`🚀 Server running on http://localhost:${PORT}`);
+        console.log(`Server running on http://localhost:${PORT}`);
         console.log('─────────────────────────────────────────');
-        console.log('  🎶 The Sound Curator is live!');
+        console.log('  Selera Suara is live!');
         console.log('─────────────────────────────────────────');
     });
 }
 
 main().catch((err) => {
-    console.error('💥 Fatal error:', err.message);
+    console.error('Fatal error:', err.message);
     process.exit(1);
 });
 
 // ─── Graceful Shutdown ─────────────────────────────────────────
 process.once('SIGINT', () => {
-    console.log('\n👋 Shutting down...');
+    console.log('\nShutting down...');
     bot.stop('SIGINT');
     process.exit(0);
 });
 
 process.once('SIGTERM', () => {
-    console.log('\n👋 Shutting down...');
+    console.log('\nShutting down...');
     bot.stop('SIGTERM');
     process.exit(0);
 });

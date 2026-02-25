@@ -186,7 +186,7 @@ bot.start(async (ctx) => {
 
         await sendMsg(
             ctx,
-            `*Yo! Gue The Sound Curator.*\nPenjaga toko rekaman legendaris.\n\nGue mau baca selera musik lo — cuma 3 pertanyaan cepet.`
+            `*Yo! Gue Selera Suara.*\nPenjaga toko rekaman legendaris.\n\nGue mau baca selera musik lo — cuma 3 pertanyaan cepet.`
         );
 
         const prompt = `Ajukan 1 pertanyaan skenario singkat buat kenalan sama selera musik user. 
